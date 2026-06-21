@@ -1,0 +1,10 @@
+{
+  "name": "default",
+  "description": "Default asset profile",
+  "image": null,
+  "defaultRuleChainId": null,
+  "defaultDashboardId": null,
+  "defaultQueueName": null,
+  "defaultEdgeRuleChainId": null,
+  "default": false
+}

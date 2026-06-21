@@ -1,0 +1,45 @@
+{
+  "type": "SIMPLE",
+  "name": "Netzbezugsquote",
+  "debugSettings": {
+    "failuresEnabled": true,
+    "allEnabled": false,
+    "allEnabledUntil": 1781813616789
+  },
+  "configurationVersion": 0,
+  "configuration": {
+    "type": "SIMPLE",
+    "arguments": {
+      "netz": {
+        "refEntityKey": {
+          "key": "Netzbezug_kW",
+          "type": "TS_LATEST"
+        },
+        "defaultValue": "0"
+      },
+      "verbrauch": {
+        "refEntityKey": {
+          "key": "Stromverbrauch_kW",
+          "type": "TS_LATEST"
+        },
+        "defaultValue": "1"
+      }
+    },
+    "expression": "netz / verbrauch * 100",
+    "output": {
+      "type": "TIME_SERIES",
+      "name": "Netzbezugsquote_Prozent",
+      "decimalsByDefault": 0,
+      "strategy": {
+        "type": "IMMEDIATE",
+        "ttl": 0,
+        "saveTimeSeries": true,
+        "saveLatest": true,
+        "sendWsUpdate": true,
+        "processCfs": true
+      }
+    },
+    "useLatestTs": false
+  },
+  "additionalInfo": null
+}

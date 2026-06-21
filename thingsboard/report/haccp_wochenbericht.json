@@ -1,0 +1,349 @@
+{
+  "name": "HaccP Wochenbericht",
+  "format": "PDF",
+  "type": "REPORT",
+  "description": null,
+  "configuration": {
+    "format": "PDF",
+    "namePattern": "report-%d{yyyy-MM-dd_HH:mm:ss}",
+    "timeDataPattern": "yyyy-MM-dd HH:mm:ss",
+    "entityAliases": [
+      {
+        "id": "87f6cd1e-4fe4-8859-6319-3b4ddd8d9399",
+        "alias": "Filialen",
+        "filter": {
+          "type": "entityType",
+          "entityType": "DEVICE"
+        }
+      }
+    ],
+    "filters": [],
+    "components": [
+      {
+        "subType": null,
+        "dataSources": [
+          {
+            "type": "entity",
+            "deviceId": null,
+            "entityAliasId": "87f6cd1e-4fe4-8859-6319-3b4ddd8d9399",
+            "filterId": null,
+            "dataKeys": [
+              {
+                "name": "name",
+                "type": "entityField",
+                "label": "Name",
+                "color": null,
+                "decimals": null,
+                "units": null,
+                "aggregationType": null,
+                "timewindow": null,
+                "usePostProcessing": false,
+                "postFuncBody": null,
+                "settings": null
+              },
+              {
+                "name": "Kuehlzone_1_Temp",
+                "type": "timeseries",
+                "label": "Kuehlzone_1_Temp",
+                "color": "#4caf50",
+                "decimals": 1,
+                "units": "°C",
+                "aggregationType": null,
+                "timewindow": null,
+                "usePostProcessing": false,
+                "postFuncBody": null,
+                "settings": {
+                  "columnWidth": null,
+                  "header": null,
+                  "cell": null,
+                  "type": "COLUMN"
+                }
+              },
+              {
+                "name": "Kuehlzone_2_Temp",
+                "type": "timeseries",
+                "label": "Kuehlzone_2_Temp",
+                "color": "#4caf50",
+                "decimals": 1,
+                "units": "°C",
+                "aggregationType": null,
+                "timewindow": null,
+                "usePostProcessing": false,
+                "postFuncBody": null,
+                "settings": {
+                  "columnWidth": null,
+                  "header": null,
+                  "cell": null,
+                  "type": "COLUMN"
+                }
+              },
+              {
+                "name": "Gefrierzone_1_Temp",
+                "type": "timeseries",
+                "label": "Gefrierzone_1_Temp",
+                "color": "#4caf50",
+                "decimals": 1,
+                "units": "°C",
+                "aggregationType": null,
+                "timewindow": null,
+                "usePostProcessing": false,
+                "postFuncBody": null,
+                "settings": {
+                  "columnWidth": null,
+                  "header": null,
+                  "cell": null,
+                  "type": "COLUMN"
+                }
+              },
+              {
+                "name": "Gefrierzone_2_Temp",
+                "type": "timeseries",
+                "label": "Gefrierzone_2_Temp",
+                "color": "#4caf50",
+                "decimals": 1,
+                "units": "°C",
+                "aggregationType": null,
+                "timewindow": null,
+                "usePostProcessing": false,
+                "postFuncBody": null,
+                "settings": {
+                  "columnWidth": null,
+                  "header": null,
+                  "cell": null,
+                  "type": "COLUMN"
+                }
+              }
+            ],
+            "latestDataKeys": null,
+            "alarmFilterConfig": {
+              "typeList": null,
+              "statusList": [
+                "ACTIVE"
+              ],
+              "severityList": null,
+              "assigneeId": null,
+              "searchPropagatedAlarms": false
+            }
+          }
+        ],
+        "margins": {
+          "left": 0,
+          "right": 0,
+          "top": 20,
+          "bottom": 0
+        },
+        "paddings": null,
+        "background": null,
+        "borderWidth": null,
+        "borderRadius": null,
+        "borderColor": null,
+        "showTableHeading": false,
+        "tableHeading": {
+          "text": "Entities",
+          "font": {
+            "size": 20,
+            "weight": "normal",
+            "style": "normal",
+            "family": "Roboto"
+          },
+          "color": "#000",
+          "textAlignment": "center",
+          "verticalAlignment": "middle",
+          "height": 40
+        },
+        "tableSortOrder": {
+          "column": "Name",
+          "direction": "ASC"
+        },
+        "type": "ENTITY_TABLE"
+      }
+    ],
+    "pageSize": "A4",
+    "pageOrientation": "LANDSCAPE",
+    "pageMargins": {
+      "left": 20,
+      "right": 20,
+      "top": 20,
+      "bottom": 20
+    },
+    "pageBackground": "#fff",
+    "header": {
+      "enabled": true,
+      "components": [
+        {
+          "subType": null,
+          "dataSources": [],
+          "margins": null,
+          "paddings": null,
+          "background": null,
+          "borderWidth": null,
+          "borderRadius": null,
+          "borderColor": null,
+          "value": "HACCP-Statusreport",
+          "font": {
+            "size": 40,
+            "weight": "normal",
+            "style": "normal",
+            "family": "Roboto"
+          },
+          "color": "#000",
+          "textAlignment": "center",
+          "verticalAlignment": "middle",
+          "height": 1,
+          "type": "HEADING"
+        }
+      ],
+      "firstPage": {
+        "enabled": false,
+        "components": [],
+        "firstPage": null
+      }
+    },
+    "footer": {
+      "enabled": true,
+      "components": [
+        {
+          "subType": null,
+          "margins": {
+            "left": 0,
+            "right": 0,
+            "top": 20,
+            "bottom": 0
+          },
+          "paddings": null,
+          "background": null,
+          "borderWidth": null,
+          "borderRadius": null,
+          "borderColor": null,
+          "showTableHeading": false,
+          "tableHeading": {
+            "text": "Alarms",
+            "font": {
+              "size": 20,
+              "weight": "normal",
+              "style": "normal",
+              "family": "Roboto"
+            },
+            "color": "#000",
+            "textAlignment": "center",
+            "verticalAlignment": "middle",
+            "height": 40
+          },
+          "tableSortOrder": {
+            "column": "Created time",
+            "direction": "DESC"
+          },
+          "alarmSource": {
+            "type": "entity",
+            "deviceId": null,
+            "entityAliasId": "87f6cd1e-4fe4-8859-6319-3b4ddd8d9399",
+            "filterId": null,
+            "dataKeys": [
+              {
+                "name": "createdTime",
+                "type": "alarm",
+                "label": "Created time",
+                "color": null,
+                "decimals": null,
+                "units": null,
+                "aggregationType": null,
+                "timewindow": null,
+                "usePostProcessing": false,
+                "postFuncBody": null,
+                "settings": null
+              },
+              {
+                "name": "originator",
+                "type": "alarm",
+                "label": "Originator",
+                "color": null,
+                "decimals": null,
+                "units": null,
+                "aggregationType": null,
+                "timewindow": null,
+                "usePostProcessing": false,
+                "postFuncBody": null,
+                "settings": null
+              },
+              {
+                "name": "type",
+                "type": "alarm",
+                "label": "Type",
+                "color": null,
+                "decimals": null,
+                "units": null,
+                "aggregationType": null,
+                "timewindow": null,
+                "usePostProcessing": false,
+                "postFuncBody": null,
+                "settings": null
+              },
+              {
+                "name": "severity",
+                "type": "alarm",
+                "label": "Severity",
+                "color": null,
+                "decimals": null,
+                "units": null,
+                "aggregationType": null,
+                "timewindow": null,
+                "usePostProcessing": false,
+                "postFuncBody": null,
+                "settings": null
+              },
+              {
+                "name": "status",
+                "type": "alarm",
+                "label": "Status",
+                "color": null,
+                "decimals": null,
+                "units": null,
+                "aggregationType": null,
+                "timewindow": null,
+                "usePostProcessing": false,
+                "postFuncBody": null,
+                "settings": null
+              },
+              {
+                "name": "assignee",
+                "type": "alarm",
+                "label": "Assignee",
+                "color": null,
+                "decimals": null,
+                "units": null,
+                "aggregationType": null,
+                "timewindow": null,
+                "usePostProcessing": false,
+                "postFuncBody": null,
+                "settings": null
+              }
+            ],
+            "latestDataKeys": null,
+            "alarmFilterConfig": {
+              "typeList": null,
+              "statusList": [],
+              "severityList": null,
+              "assigneeId": null,
+              "searchPropagatedAlarms": false
+            }
+          },
+          "timewindow": {
+            "history": {
+              "historyType": 0,
+              "interval": 1000,
+              "timewindowMs": 86400000
+            },
+            "aggregation": null,
+            "timezone": null
+          },
+          "type": "ALARM_TABLE"
+        }
+      ],
+      "firstPage": {
+        "enabled": false,
+        "components": [],
+        "firstPage": null
+      }
+    }
+  }
+}

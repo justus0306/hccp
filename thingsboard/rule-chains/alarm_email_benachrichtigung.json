@@ -1,0 +1,136 @@
+{
+  "ruleChain": {
+    "name": "Alarm E-Mail Benachrichtigung",
+    "type": "CORE",
+    "firstRuleNodeId": null,
+    "root": false,
+    "debugMode": false,
+    "configuration": null,
+    "additionalInfo": {
+      "description": "Sendet bei CRITICAL-Alarmen (Alarm Rules 2.0) eine E-Mail an jochum.justus@hm.edu. Eingang: Lifecycle-Events 'Entity Created'/'Entity Updated' der Root Rule Chain mit dem Alarm-Objekt als msg. Vorlage zum Import oder zum Nachbauen in der bestehenden Root Rule Chain."
+    }
+  },
+  "metadata": {
+    "version": 1,
+    "firstNodeIndex": 0,
+    "nodes": [
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbMsgTypeSwitchNode",
+        "name": "Message Type Switch",
+        "debugSettings": null,
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "version": 0
+        },
+        "additionalInfo": {
+          "description": "Routet Lifecycle-Events. Ausgaenge 'Entity Created' und 'Entity Updated' fuehren zum Severity-Filter.",
+          "layoutX": 200,
+          "layoutY": 150
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.filter.TbJsFilterNode",
+        "name": "Nur CRITICAL Alarme",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "TBEL",
+          "jsScript": "return msg.severity === 'CRITICAL' && msg.type != null;",
+          "tbelScript": "return msg.severity === 'CRITICAL' && msg.type != null;"
+        },
+        "additionalInfo": {
+          "description": "Laesst nur Alarm-Objekte mit Severity CRITICAL passieren. WARNING wird verworfen.",
+          "layoutX": 470,
+          "layoutY": 150
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.mail.TbMsgToEmailNode",
+        "name": "Build Email",
+        "debugSettings": null,
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "fromTemplate": "",
+          "toTemplate": "jochum.justus@hm.edu",
+          "ccTemplate": "",
+          "bccTemplate": "",
+          "subjectTemplate": "[CRITICAL] ${alarmType} - Filiale ${originatorName}",
+          "bodyTemplate": "Es liegt ein kritischer Alarm vor.\n\nAlarm-Typ:     ${alarmType}\nSchweregrad:   ${alarmSeverity}\nFiliale/Geraet: ${originatorName}\nStatus:        ${alarmStatus}\n\nBitte umgehend pruefen.",
+          "mailBodyType": "false",
+          "isHtmlTemplate": ""
+        },
+        "additionalInfo": {
+          "description": "Baut die SEND_EMAIL-Nachricht. Empfaenger fest: jochum.justus@hm.edu. Platzhalter werden aus msg/metadata des Alarm-Objekts ersetzt.",
+          "layoutX": 740,
+          "layoutY": 150
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.mail.TbSendEmailNode",
+        "name": "Send Email",
+        "debugSettings": {
+          "failuresEnabled": true,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "useSystemSmtpSettings": true,
+          "smtpHost": "localhost",
+          "smtpPort": 25,
+          "smtpProtocol": "smtp",
+          "timeout": 10000,
+          "enableTls": false,
+          "tlsVersion": "TLSv1.2",
+          "enableProxy": false,
+          "proxyHost": "",
+          "proxyPort": "",
+          "proxyUser": "",
+          "proxyPassword": "",
+          "username": "",
+          "password": ""
+        },
+        "additionalInfo": {
+          "description": "Versendet die E-Mail ueber den System-SMTP von ThingsBoard Cloud (useSystemSmtpSettings: true).",
+          "layoutX": 1010,
+          "layoutY": 150
+        }
+      }
+    ],
+    "connections": [
+      {
+        "fromIndex": 0,
+        "toIndex": 1,
+        "type": "Entity Created"
+      },
+      {
+        "fromIndex": 0,
+        "toIndex": 1,
+        "type": "Entity Updated"
+      },
+      {
+        "fromIndex": 1,
+        "toIndex": 2,
+        "type": "True"
+      },
+      {
+        "fromIndex": 2,
+        "toIndex": 3,
+        "type": "Success"
+      }
+    ],
+    "ruleChainConnections": null
+  }
+}

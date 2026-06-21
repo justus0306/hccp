@@ -1,0 +1,45 @@
+{
+  "type": "SIMPLE",
+  "name": "Kosten pro Kunde",
+  "debugSettings": {
+    "failuresEnabled": true,
+    "allEnabled": false,
+    "allEnabledUntil": 1781813616789
+  },
+  "configurationVersion": 0,
+  "configuration": {
+    "type": "SIMPLE",
+    "arguments": {
+      "kosten": {
+        "refEntityKey": {
+          "key": "Kosten_EUR_heute",
+          "type": "TS_LATEST"
+        },
+        "defaultValue": "0"
+      },
+      "kunden": {
+        "refEntityKey": {
+          "key": "Kunden_aktuell",
+          "type": "TS_LATEST"
+        },
+        "defaultValue": "1"
+      }
+    },
+    "expression": "kosten / kunden",
+    "output": {
+      "type": "TIME_SERIES",
+      "name": "Kosten_pro_Kunde_EUR",
+      "decimalsByDefault": 3,
+      "strategy": {
+        "type": "IMMEDIATE",
+        "ttl": 0,
+        "saveTimeSeries": true,
+        "saveLatest": true,
+        "sendWsUpdate": true,
+        "processCfs": true
+      }
+    },
+    "useLatestTs": false
+  },
+  "additionalInfo": null
+}

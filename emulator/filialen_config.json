@@ -1,0 +1,10 @@
+{
+  "base_url": "https://eu.thingsboard.cloud",
+  "filialen": {
+    "Muenchen":  {"token": "ISARKORB-MUENCHEN-TOKEN",  "lat": 48.137, "lng": 11.575, "leiter": "Mika",      "region": "Süd"},
+    "Frankfurt": {"token": "ISARKORB-FRANKFURT-TOKEN", "lat": 50.110, "lng": 8.682,  "leiter": "Marco",     "region": "Süd"},
+    "Berlin":    {"token": "ISARKORB-BERLIN-TOKEN",    "lat": 52.520, "lng": 13.405, "leiter": "Justus",    "region": "Nord"},
+    "Hamburg":   {"token": "ISARKORB-HAMBURG-TOKEN",   "lat": 53.551, "lng": 9.993,  "leiter": "Lena Hoff", "region": "Nord"},
+    "Koeln":     {"token": "ISARKORB-KOELN-TOKEN",     "lat": 50.938, "lng": 6.960,  "leiter": "Tom Velten","region": "Nord"}
+  }
+}

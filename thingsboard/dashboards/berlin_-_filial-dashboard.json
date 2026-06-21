@@ -1,0 +1,929 @@
+{
+  "title": "Berlin - Filial-Dashboard",
+  "name": "Berlin - Filial-Dashboard",
+  "image": null,
+  "mobileHide": false,
+  "mobileOrder": null,
+  "configuration": {
+    "timewindow": {
+      "selectedTab": 1,
+      "history": {
+        "historyType": 0,
+        "timewindowMs": 3600000
+      },
+      "aggregation": {
+        "type": "NONE",
+        "limit": 25000
+      }
+    },
+    "settings": {
+      "stateControllerId": "entity",
+      "showTitle": false,
+      "showDashboardsSelect": true,
+      "showEntitiesSelect": true,
+      "showDashboardTimewindow": true,
+      "showDashboardExport": true,
+      "toolbarAlwaysOpen": true
+    },
+    "widgets": {
+      "a027641b-a750-4b06-bd44-9ef3e1a0c073": {
+        "sizeX": 0,
+        "sizeY": 0,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "configMode": "basic",
+          "title": "Energy Overview",
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "showTitle": true,
+          "dropShadow": false,
+          "useDashboardTimewindow": true,
+          "padding": "0px",
+          "margin": "0px",
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "actions": {},
+          "settings": {
+            "dataZoom": false,
+            "showLegend": false,
+            "legendConfig": {
+              "position": "top",
+              "sortDataKeys": false,
+              "showMin": false,
+              "showMax": false,
+              "showAvg": true,
+              "showTotal": false,
+              "showLatest": false
+            },
+            "xAxis": {
+              "show": true,
+              "position": "bottom"
+            },
+            "yAxis": {
+              "show": true,
+              "position": "left"
+            },
+            "yAxes": {
+              "default": {
+                "id": "default",
+                "label": "Power",
+                "position": "left",
+                "min": null,
+                "max": null,
+                "units": "kW",
+                "decimals": 1,
+                "order": 0
+              }
+            }
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "Solarertrag_kW",
+                  "label": "Solar Production",
+                  "type": "timeseries",
+                  "units": "kW",
+                  "decimals": 1,
+                  "color": "#4CAF50",
+                  "settings": {
+                    "yAxisId": "default",
+                    "showLegend": true
+                  }
+                },
+                {
+                  "name": "Stromverbrauch_kW",
+                  "label": "Power Consumption",
+                  "type": "timeseries",
+                  "units": "kW",
+                  "decimals": 1,
+                  "color": "#F44336",
+                  "settings": {
+                    "yAxisId": "default",
+                    "showLegend": true
+                  }
+                },
+                {
+                  "name": "Energiebilanz_kW",
+                  "label": "Net Balance",
+                  "type": "timeseries",
+                  "units": "kW",
+                  "decimals": 1,
+                  "color": "#FF9800",
+                  "settings": {
+                    "yAxisId": "default",
+                    "showLegend": true
+                  }
+                }
+              ],
+              "entityAliasId": "95aeb3a2-e149-4964-b29d-8a3ab120282b"
+            }
+          ]
+        },
+        "id": "a027641b-a750-4b06-bd44-9ef3e1a0c073",
+        "typeFullFqn": "system.time_series_chart",
+        "type": "timeseries"
+      },
+      "a3eb8af1-30a0-4d5f-8ebf-32f3e8d2a02f": {
+        "sizeX": 0,
+        "sizeY": 0,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "configMode": "basic",
+          "title": "Store Details",
+          "showTitle": false,
+          "dropShadow": false,
+          "enableFullscreen": false,
+          "enableDataExport": false,
+          "padding": "10px",
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "actions": {},
+          "settings": {
+            "useMarkdownTextFunction": false,
+            "markdownTextPattern": "<div class=\"value-block flex flex-col justify-between gap-2\"><div class=\"flex flex-1\"><span class=\"title\">Berlin Store Details</span></div><div class=\"flex flex-col justify-between gap-1\"><div class=\"flex flex-row justify-between\"><span class=\"label\">Manager</span><span class=\"value\">${Store Manager}</span></div><div class=\"flex flex-row justify-between\"><span class=\"label\">Season</span><span class=\"value\">${Season}</span></div><div class=\"flex flex-row justify-between\"><span class=\"label\">Weather</span><span class=\"value\">${Weather}</span></div><div class=\"flex flex-row justify-between\"><span class=\"label\">Status</span><span class=\"value\" [ngClass]=\"${Status} ? 'active' : 'inactive'\" [innerText]=\"${Status} ? 'Online' : 'Offline'\"></span></div><div class=\"flex flex-row justify-between\"><span class=\"label\">Updated</span><span class=\"value\">${Last Activity}</span></div></div></div>",
+            "applyDefaultMarkdownStyle": false,
+            "markdownCss": ".label { font-weight: 400; font-size: 14px; color: #424242; } .value { font-weight: 500; font-size: 14px; color: #212121; } .title { font-weight: 600; font-size: 16px; color: #212121; } .value-block { height: 100%; } .active { padding: 2px 6px; border-radius: 4px; background: #E8F5E9; color: #2E7D32; } .inactive { padding: 2px 6px; border-radius: 4px; background: #FFEBEE; color: #C62828; }"
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "filialleiter",
+                  "label": "Store Manager",
+                  "type": "attribute",
+                  "color": "var(--tb-primary-500)",
+                  "settings": {}
+                },
+                {
+                  "name": "Jahreszeit",
+                  "label": "Season",
+                  "type": "attribute",
+                  "color": "var(--tb-primary-500)",
+                  "settings": {}
+                },
+                {
+                  "name": "Wetter",
+                  "label": "Weather",
+                  "type": "attribute",
+                  "color": "var(--tb-primary-500)",
+                  "settings": {}
+                },
+                {
+                  "name": "active",
+                  "label": "Status",
+                  "type": "attribute",
+                  "color": "var(--tb-primary-500)",
+                  "settings": {}
+                },
+                {
+                  "name": "lastActivityTime",
+                  "label": "Last Activity",
+                  "type": "attribute",
+                  "color": "var(--tb-primary-500)",
+                  "settings": {},
+                  "usePostProcessing": true,
+                  "postFuncBody": "var friendlyTime = moment(value).format('DD.MM.YYYY HH:mm'); return friendlyTime;"
+                }
+              ],
+              "entityAliasId": "95aeb3a2-e149-4964-b29d-8a3ab120282b"
+            }
+          ]
+        },
+        "id": "a3eb8af1-30a0-4d5f-8ebf-32f3e8d2a02f",
+        "typeFullFqn": "system.cards.markdown_card",
+        "type": "latest"
+      },
+      "2d45c169-660f-40e0-9c50-2a6e16cd9e58": {
+        "sizeX": 0,
+        "sizeY": 0,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "configMode": "basic",
+          "title": "Temperatures",
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "showTitle": true,
+          "dropShadow": false,
+          "useDashboardTimewindow": true,
+          "padding": "0px",
+          "margin": "0px",
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "actions": {},
+          "settings": {
+            "dataZoom": false,
+            "showLegend": false,
+            "legendConfig": {
+              "position": "top",
+              "sortDataKeys": false,
+              "showMin": false,
+              "showMax": false,
+              "showAvg": true,
+              "showTotal": false,
+              "showLatest": false
+            },
+            "xAxis": {
+              "show": true,
+              "position": "bottom"
+            },
+            "yAxis": {
+              "show": true,
+              "position": "left"
+            },
+            "yAxes": {
+              "default": {
+                "id": "default",
+                "label": "Temperature",
+                "position": "left",
+                "min": null,
+                "max": null,
+                "units": "°C",
+                "decimals": 1,
+                "order": 0
+              }
+            }
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "Aussentemperatur_C",
+                  "label": "Outdoor",
+                  "type": "timeseries",
+                  "units": "°C",
+                  "decimals": 1,
+                  "color": "#2196F3",
+                  "settings": {
+                    "yAxisId": "default",
+                    "showLegend": true
+                  }
+                },
+                {
+                  "name": "Gefrierzone_1_Temp",
+                  "label": "Freezer",
+                  "type": "timeseries",
+                  "units": "°C",
+                  "decimals": 1,
+                  "color": "#3F51B5",
+                  "settings": {
+                    "yAxisId": "default",
+                    "showLegend": true
+                  }
+                },
+                {
+                  "name": "Kuehlzone_1_Temp",
+                  "label": "Refrigerator",
+                  "type": "timeseries",
+                  "units": "°C",
+                  "decimals": 1,
+                  "color": "#00BCD4",
+                  "settings": {
+                    "yAxisId": "default",
+                    "showLegend": true
+                  }
+                }
+              ],
+              "entityAliasId": "95aeb3a2-e149-4964-b29d-8a3ab120282b"
+            }
+          ]
+        },
+        "id": "2d45c169-660f-40e0-9c50-2a6e16cd9e58",
+        "typeFullFqn": "system.time_series_chart",
+        "type": "timeseries"
+      },
+      "d847959e-c207-4a98-bd03-7594bb991045": {
+        "sizeX": 0,
+        "sizeY": 0,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "configMode": "basic",
+          "title": "Current Customers",
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "showTitle": true,
+          "dropShadow": false,
+          "enableFullscreen": false,
+          "enableDataExport": false,
+          "useDashboardTimewindow": true,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "units": "",
+          "decimals": 0,
+          "actions": {},
+          "settings": {},
+          "datasources": [
+            {
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "Kunden_aktuell",
+                  "label": "Customers",
+                  "type": "timeseries",
+                  "color": "var(--tb-primary-500)",
+                  "settings": {}
+                }
+              ],
+              "latestDataKeys": [
+                {
+                  "name": "Kunden_aktuell",
+                  "label": "Customers",
+                  "type": "timeseries",
+                  "color": "var(--tb-primary-500)",
+                  "settings": {}
+                }
+              ],
+              "entityAliasId": "95aeb3a2-e149-4964-b29d-8a3ab120282b"
+            }
+          ]
+        },
+        "id": "d847959e-c207-4a98-bd03-7594bb991045",
+        "typeFullFqn": "system.simple_value_and_chart_card",
+        "type": "timeseries"
+      },
+      "3381ae79-71cf-46ee-aab8-90908df19eb0": {
+        "sizeX": 0,
+        "sizeY": 0,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "configMode": "basic",
+          "title": "Self-Sufficiency",
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "showTitle": false,
+          "dropShadow": false,
+          "enableFullscreen": false,
+          "enableDataExport": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "units": "%",
+          "decimals": 0,
+          "actions": {},
+          "settings": {
+            "minValue": 0,
+            "maxValue": 100,
+            "gaugeType": "arc",
+            "showTitle": true,
+            "title": "Self-Sufficiency",
+            "titleFont": {
+              "color": "#000000DE"
+            },
+            "labelFont": {},
+            "valueFont": {},
+            "minMaxFont": {},
+            "showMinMax": false,
+            "barColor": {
+              "type": "constant",
+              "color": "#4CAF50"
+            },
+            "showValue": true
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "Autarkie_Prozent",
+                  "label": "Autarky",
+                  "type": "timeseries",
+                  "color": "#000000DE",
+                  "settings": {}
+                }
+              ],
+              "entityAliasId": "95aeb3a2-e149-4964-b29d-8a3ab120282b"
+            }
+          ]
+        },
+        "id": "3381ae79-71cf-46ee-aab8-90908df19eb0",
+        "typeFullFqn": "system.digital_gauges.simple_gauge_justgage",
+        "type": "latest"
+      },
+      "c8e954f3-a942-43a6-b624-ea06b614dc45": {
+        "sizeX": 0,
+        "sizeY": 0,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "configMode": "basic",
+          "title": "Alarms",
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "showTitle": true,
+          "dropShadow": false,
+          "useDashboardTimewindow": true,
+          "padding": "4px",
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "actions": {},
+          "settings": {
+            "alarmsTitle": "Alarms",
+            "enableSelection": true,
+            "enableSearch": true
+          },
+          "alarmSource": {
+            "type": "entity",
+            "name": "alarms",
+            "dataKeys": [
+              {
+                "name": "createdTime",
+                "label": "Created Time",
+                "type": "alarm",
+                "color": "var(--tb-primary-500)",
+                "settings": {}
+              },
+              {
+                "name": "originator",
+                "label": "Originator",
+                "type": "alarm",
+                "color": "var(--tb-primary-500)",
+                "settings": {}
+              },
+              {
+                "name": "type",
+                "label": "Type",
+                "type": "alarm",
+                "color": "var(--tb-primary-500)",
+                "settings": {}
+              },
+              {
+                "name": "severity",
+                "label": "Severity",
+                "type": "alarm",
+                "color": "var(--tb-primary-500)",
+                "settings": {}
+              },
+              {
+                "name": "status",
+                "label": "Status",
+                "type": "alarm",
+                "color": "var(--tb-primary-500)",
+                "settings": {}
+              }
+            ],
+            "entityAliasId": "95aeb3a2-e149-4964-b29d-8a3ab120282b"
+          },
+          "alarmFilterConfig": {
+            "typeList": [],
+            "statusList": [
+              "ACTIVE"
+            ],
+            "severityList": [
+              "CRITICAL",
+              "MAJOR",
+              "MINOR",
+              "WARNING",
+              "INDETERMINATE"
+            ],
+            "searchPropagatedAlarms": true
+          },
+          "datasources": []
+        },
+        "id": "c8e954f3-a942-43a6-b624-ea06b614dc45",
+        "typeFullFqn": "system.alarm_widgets.alarms_table",
+        "type": "alarm"
+      },
+      "67a46022-7e6b-4378-abf5-3df0c1ec115e": {
+        "sizeX": 0,
+        "sizeY": 0,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "configMode": "basic",
+          "title": "Daily Energy Costs",
+          "showTitle": false,
+          "dropShadow": false,
+          "enableFullscreen": false,
+          "enableDataExport": false,
+          "padding": "0px",
+          "margin": "0px",
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "widgetCss": "tb-icon {\n  display: inline-flex;\n  justify-content: center;\n  align-items: center;\n  border-radius: 50%;\n  width: 40px!important;\n  height: 40px!important;\n  background-color: var(--tb-primary-50);\n}\n\n.tb-value-card-icon-row {\n    width: 50%;\n    justify-content: space-between;\n}\n",
+          "units": "EUR",
+          "decimals": 2,
+          "actions": {},
+          "settings": {
+            "layout": "horizontal",
+            "showLabel": true,
+            "labelColor": {
+              "type": "constant",
+              "color": "#000000DE"
+            },
+            "showIcon": true,
+            "icon": "payments",
+            "iconColor": {
+              "type": "constant",
+              "color": "var(--tb-primary-500)"
+            },
+            "iconSize": 24,
+            "iconSizeUnit": "px",
+            "valueColor": {
+              "type": "constant",
+              "color": "#000000DE"
+            },
+            "valueFont": {
+              "size": 30
+            },
+            "labelFont": {
+              "size": 20
+            },
+            "showDate": false,
+            "autoScale": true
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "Kosten_EUR_heute",
+                  "label": "Today's Costs",
+                  "type": "timeseries",
+                  "color": "var(--tb-primary-500)",
+                  "settings": {}
+                }
+              ],
+              "entityAliasId": "95aeb3a2-e149-4964-b29d-8a3ab120282b"
+            }
+          ]
+        },
+        "id": "67a46022-7e6b-4378-abf5-3df0c1ec115e",
+        "typeFullFqn": "system.cards.horizontal_value_card",
+        "type": "latest"
+      },
+      "b7c0521d-a929-445a-bddd-4d14334f1e8b": {
+        "sizeX": 0,
+        "sizeY": 0,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "configMode": "basic",
+          "title": "Humidity",
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "titleColor": "#000000DE",
+          "showTitle": true,
+          "dropShadow": false,
+          "enableFullscreen": false,
+          "enableDataExport": false,
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "units": "%",
+          "decimals": 0,
+          "actions": {},
+          "settings": {
+            "layout": "simplified",
+            "tickMin": 0,
+            "tickMax": 100,
+            "autoScale": true,
+            "showTicks": false,
+            "barColor": {
+              "type": "constant",
+              "color": "#2196F3"
+            }
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "Luftfeuchtigkeit",
+                  "label": "Humidity",
+                  "type": "timeseries",
+                  "color": "var(--tb-primary-500)",
+                  "settings": {}
+                }
+              ],
+              "entityAliasId": "95aeb3a2-e149-4964-b29d-8a3ab120282b"
+            }
+          ]
+        },
+        "id": "b7c0521d-a929-445a-bddd-4d14334f1e8b",
+        "typeFullFqn": "system.progress_bar",
+        "type": "latest"
+      },
+      "422cf876-7b57-4719-9e75-8861a182b014": {
+        "sizeX": 0,
+        "sizeY": 0,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "configMode": "basic",
+          "title": "Grid Consumption",
+          "showTitle": false,
+          "dropShadow": false,
+          "enableFullscreen": false,
+          "enableDataExport": false,
+          "padding": "0px",
+          "margin": "0px",
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "widgetCss": "tb-icon {\n  display: inline-flex;\n  justify-content: center;\n  align-items: center;\n  border-radius: 50%;\n  width: 40px!important;\n  height: 40px!important;\n  background-color: var(--tb-primary-50);\n}\n\n.tb-value-card-icon-row {\n    width: 50%;\n    justify-content: space-between;\n}\n",
+          "units": "kWh",
+          "decimals": 2,
+          "actions": {},
+          "settings": {
+            "layout": "horizontal",
+            "showLabel": true,
+            "labelColor": {
+              "type": "constant",
+              "color": "#000000DE"
+            },
+            "showIcon": true,
+            "icon": "bolt",
+            "iconColor": {
+              "type": "constant",
+              "color": "var(--tb-primary-500)"
+            },
+            "iconSize": 24,
+            "iconSizeUnit": "px",
+            "valueColor": {
+              "type": "constant",
+              "color": "#000000DE"
+            },
+            "valueFont": {
+              "size": 30
+            },
+            "labelFont": {
+              "size": 20
+            },
+            "showDate": false,
+            "autoScale": true
+          },
+          "datasources": [
+            {
+              "type": "entity",
+              "dataKeys": [
+                {
+                  "name": "Netzbezug_kWh_heute",
+                  "label": "Today's Grid",
+                  "type": "timeseries",
+                  "color": "var(--tb-primary-500)",
+                  "settings": {}
+                }
+              ],
+              "entityAliasId": "95aeb3a2-e149-4964-b29d-8a3ab120282b"
+            }
+          ]
+        },
+        "id": "422cf876-7b57-4719-9e75-8861a182b014",
+        "typeFullFqn": "system.cards.horizontal_value_card",
+        "type": "latest"
+      },
+      "adc561c2-0db2-472e-9552-1efe60382db5": {
+        "sizeX": 0,
+        "sizeY": 0,
+        "row": 0,
+        "col": 0,
+        "config": {
+          "configMode": "basic",
+          "title": "Store Location",
+          "titleFont": {
+            "size": 21,
+            "sizeUnit": "px",
+            "weight": "500",
+            "lineHeight": "22px"
+          },
+          "showTitle": false,
+          "dropShadow": false,
+          "enableFullscreen": false,
+          "enableDataExport": false,
+          "padding": "0px",
+          "margin": "0px",
+          "borderRadius": "8px",
+          "widgetStyle": {
+            "box-shadow": "0px 2px 4px 0px #00000024;"
+          },
+          "actions": {},
+          "settings": {
+            "mapType": "geoMap",
+            "layers": [
+              {
+                "label": "{i18n:widgets.maps.layer.roadmap}",
+                "provider": "openstreet",
+                "layerType": "Esri.WorldStreetMap",
+                "referenceLayer": null
+              },
+              {
+                "label": "{i18n:widgets.maps.layer.satellite}",
+                "provider": "openstreet",
+                "layerType": "Esri.WorldImagery"
+              },
+              {
+                "label": "{i18n:widgets.maps.layer.hybrid}",
+                "provider": "openstreet",
+                "layerType": "Esri.WorldImagery",
+                "referenceLayer": "openstreetmap_hybrid"
+              }
+            ],
+            "markers": [
+              {
+                "dsType": "entity",
+                "dsEntityAliasId": "95aeb3a2-e149-4964-b29d-8a3ab120282b",
+                "additionalDataKeys": [
+                  {
+                    "name": "name",
+                    "label": "Store",
+                    "type": "entityField",
+                    "color": "var(--tb-primary-500)",
+                    "settings": {}
+                  }
+                ],
+                "xKey": {
+                  "name": "latitude",
+                  "label": "Lat",
+                  "type": "attribute",
+                  "color": "var(--tb-primary-500)",
+                  "settings": {}
+                },
+                "yKey": {
+                  "name": "longitude",
+                  "label": "Lon",
+                  "type": "attribute",
+                  "color": "var(--tb-primary-500)",
+                  "settings": {}
+                },
+                "label": {
+                  "show": true,
+                  "type": "pattern",
+                  "pattern": "${Store}"
+                },
+                "markerType": "icon",
+                "markerIcon": {
+                  "icon": "store",
+                  "color": {
+                    "type": "constant",
+                    "color": "#307FE5"
+                  }
+                },
+                "tooltip": {
+                  "show": true,
+                  "trigger": "click",
+                  "type": "pattern",
+                  "pattern": "Berlin Branch"
+                }
+              }
+            ],
+            "polygons": [],
+            "circles": [],
+            "fitMapBounds": true,
+            "mapActionButtons": []
+          },
+          "datasources": []
+        },
+        "id": "adc561c2-0db2-472e-9552-1efe60382db5",
+        "typeFullFqn": "system.map",
+        "type": "latest"
+      }
+    },
+    "states": {
+      "default": {
+        "name": "Berlin Dashboard",
+        "root": true,
+        "layouts": {
+          "main": {
+            "widgets": {
+              "a027641b-a750-4b06-bd44-9ef3e1a0c073": {
+                "sizeX": 12,
+                "sizeY": 3,
+                "col": 0,
+                "row": 3
+              },
+              "a3eb8af1-30a0-4d5f-8ebf-32f3e8d2a02f": {
+                "sizeX": 12,
+                "sizeY": 3,
+                "col": 0,
+                "row": 0
+              },
+              "2d45c169-660f-40e0-9c50-2a6e16cd9e58": {
+                "sizeX": 12,
+                "sizeY": 3,
+                "col": 12,
+                "row": 3
+              },
+              "d847959e-c207-4a98-bd03-7594bb991045": {
+                "sizeX": 12,
+                "sizeY": 3,
+                "col": 12,
+                "row": 0
+              },
+              "3381ae79-71cf-46ee-aab8-90908df19eb0": {
+                "sizeX": 6,
+                "sizeY": 2,
+                "col": 0,
+                "row": 6
+              },
+              "c8e954f3-a942-43a6-b624-ea06b614dc45": {
+                "sizeX": 12,
+                "sizeY": 4,
+                "col": 12,
+                "row": 8
+              },
+              "67a46022-7e6b-4378-abf5-3df0c1ec115e": {
+                "sizeX": 6,
+                "sizeY": 2,
+                "col": 12,
+                "row": 6
+              },
+              "b7c0521d-a929-445a-bddd-4d14334f1e8b": {
+                "sizeX": 6,
+                "sizeY": 2,
+                "col": 6,
+                "row": 6
+              },
+              "422cf876-7b57-4719-9e75-8861a182b014": {
+                "sizeX": 6,
+                "sizeY": 2,
+                "col": 18,
+                "row": 6
+              },
+              "adc561c2-0db2-472e-9552-1efe60382db5": {
+                "sizeX": 12,
+                "sizeY": 4,
+                "col": 0,
+                "row": 8
+              }
+            },
+            "gridSettings": {
+              "layoutType": "default",
+              "backgroundColor": "#eeeeee",
+              "columns": 24,
+              "margin": 10,
+              "outerMargin": true,
+              "backgroundSizeMode": "100%",
+              "autoFillHeight": true
+            }
+          }
+        }
+      }
+    },
+    "entityAliases": {
+      "95aeb3a2-e149-4964-b29d-8a3ab120282b": {
+        "id": "95aeb3a2-e149-4964-b29d-8a3ab120282b",
+        "alias": "Device",
+        "filter": {
+          "resolveMultiple": false,
+          "singleEntity": {
+            "entityType": "DEVICE",
+            "id": "29d6d3a0-6b4b-11f1-9511-2580300f449d"
+          },
+          "type": "singleEntity"
+        }
+      }
+    },
+    "additionalInfo": {
+      "aiGenerated": true
+    },
+    "filters": {}
+  },
+  "resources": []
+}

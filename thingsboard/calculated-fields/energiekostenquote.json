@@ -1,0 +1,45 @@
+{
+  "type": "SIMPLE",
+  "name": "Energiekostenquote",
+  "debugSettings": {
+    "failuresEnabled": true,
+    "allEnabled": false,
+    "allEnabledUntil": 1781813616789
+  },
+  "configurationVersion": 0,
+  "configuration": {
+    "type": "SIMPLE",
+    "arguments": {
+      "kosten": {
+        "refEntityKey": {
+          "key": "Kosten_EUR_heute",
+          "type": "TS_LATEST"
+        },
+        "defaultValue": "0"
+      },
+      "umsatz": {
+        "refEntityKey": {
+          "key": "Umsatz_EUR_heute",
+          "type": "TS_LATEST"
+        },
+        "defaultValue": "1"
+      }
+    },
+    "expression": "kosten / umsatz * 100",
+    "output": {
+      "type": "TIME_SERIES",
+      "name": "Energiekostenquote_Prozent",
+      "decimalsByDefault": 1,
+      "strategy": {
+        "type": "IMMEDIATE",
+        "ttl": 0,
+        "saveTimeSeries": true,
+        "saveLatest": true,
+        "sendWsUpdate": true,
+        "processCfs": true
+      }
+    },
+    "useLatestTs": false
+  },
+  "additionalInfo": null
+}
